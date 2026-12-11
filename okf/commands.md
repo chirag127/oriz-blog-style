@@ -27,7 +27,7 @@ Run these from the repo root (`hubs/oriz-blog-style/` inside the `chirag127/oriz
 
 ## Updating vendored kit packages
 
-Pack the changed package in `chirag127/oriz-kit` (the `kit/` submodule of `chirag127/oriz`), copy the tarball into `vendor/`, update the `file:./vendor/...` version in `package.json`, then run `pnpm install`.
+Pack the changed package in `chirag127/oriz-kit` (the `kit/` submodule of `chirag127/oriz-root`), copy the tarball into `vendor/`, update the `file:./vendor/...` version in `package.json`, then run `pnpm install`.
 
 ## Publishing a change
 

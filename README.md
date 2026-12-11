@@ -6,7 +6,7 @@ Static blog hub for fashion, beauty and smart shopping in India, served at `http
 
 - Repository: `chirag127/oriz-blog-style`.
 - Checked out as a Git submodule at `hubs/oriz-blog-style/` in the blog umbrella `chirag127/oriz-guides`.
-- `chirag127/oriz-guides` is the `guides/` submodule of the top umbrella `chirag127/oriz` (home site, with `apps/`, `guides/` and `kit/`).
+- `chirag127/oriz-guides` is the `guides/` submodule of the top umbrella `chirag127/oriz-root` (home site, with `apps/`, `guides/` and `kit/`).
 - The hub builds on its own. Kit packages come from vendored tarballs in `vendor/`.
 
 ## Commands

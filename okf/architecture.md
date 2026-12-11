@@ -12,7 +12,7 @@ generated:
 ## Repository location
 
 - This repo (`chirag127/oriz-blog-style`) is a Git submodule at `hubs/oriz-blog-style/` in the blog umbrella `chirag127/oriz-guides`.
-- `chirag127/oriz-guides` is the `guides/` submodule of the top umbrella `chirag127/oriz` (home site plus `apps/` = `oriz-apps`, `guides/` = `oriz-guides`, `kit/` = `oriz-kit`).
+- `chirag127/oriz-guides` is the `guides/` submodule of the top umbrella `chirag127/oriz-root` (home site plus `apps/` = `oriz-apps`, `guides/` = `oriz-guides`, `kit/` = `oriz-kit`).
 - Shared blog assets (`/blog/` index, `/blog/rss.xml`, redirect list builder, cross-hub checks, taxonomy and blog rules, new-hub template) live in `oriz-guides`.
 - The build is self-contained: no script, config, test or workflow uses a path outside this repo. Kit packages are vendored tarballs in `vendor/`.
 
