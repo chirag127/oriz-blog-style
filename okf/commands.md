@@ -9,7 +9,7 @@ generated:
 
 # Commands
 
-Run these from the repo root.
+Run these from the repo root (`hubs/oriz-blog-style/` inside the `chirag127/oriz-guides` umbrella).
 
 | Job | Command | Notes |
 | --- | --- | --- |
@@ -27,4 +27,8 @@ Run these from the repo root.
 
 ## Updating vendored kit packages
 
-Pack the changed package in `oriz-kit`, copy the tarball into `vendor/`, then run `pnpm install`.
+Pack the changed package in `chirag127/oriz-kit` (the `kit/` submodule of `chirag127/oriz`), copy the tarball into `vendor/`, update the `file:./vendor/...` version in `package.json`, then run `pnpm install`.
+
+## Publishing a change
+
+Commit and push in this repo first. Then bump the `hubs/oriz-blog-style` submodule pointer in `chirag127/oriz-guides` and push that.

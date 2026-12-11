@@ -4,6 +4,14 @@ Static blog hub for fashion, beauty and smart shopping in India, served at `oriz
 
 Read `okf/index.md` first. It links the architecture, commands and editorial decisions.
 
+## Location
+
+- Repository `chirag127/oriz-blog-style`, checked out as a Git submodule at `hubs/oriz-blog-style/` inside the blog umbrella `chirag127/oriz-guides`.
+- `chirag127/oriz-guides` is itself the `guides/` submodule of the top umbrella `chirag127/oriz` (home site, with `apps/` = `oriz-apps`, `guides/` = `oriz-guides`, `kit/` = `oriz-kit`).
+- Shared blog items (`/blog/` index, `/blog/rss.xml`, redirect list, cross-hub checks, taxonomy and blog rules, new-hub template) live in `oriz-guides`, not here.
+- The hub builds on its own: no script or config reads a sibling folder. Kit packages come only from `vendor/`.
+- Commit and push here first, then bump the `hubs/oriz-blog-style` pointer in `oriz-guides`.
+
 ## Stack
 
 - Next.js 16.5.1 App Router with `output: 'export'`, `trailingSlash: true` and `basePath: '/blog/style'`.
