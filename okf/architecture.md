@@ -19,7 +19,8 @@ generated:
 
 ## Layout and navigation
 
-- `components/shell/SiteShell.tsx` wraps every page in `@chirag127/layout`: non-sticky header with global `oriz.in` sections, search palette, settings gear and theme toggle; left sidebar with collapsible category and subcategory groups (drawer on phones).
+- `components/shell/SiteShell.tsx` wraps every page in `@chirag127/layout`: non-sticky header with global `oriz.in` sections, search palette, settings gear (links to `https://oriz.in/settings/`) and theme toggle; left sidebar with collapsible category and subcategory groups (drawer on phones).
+- Since `@chirag127/layout` 0.2.0 the desktop sidebar collapses to a 56 px icon rail (kit default `collapsible: true`, state kept in `localStorage`). Hovering or tabbing into the rail peeks the 256 px panel as an overlay, so the main column does not move. Tooltips use Base UI and load in their own chunk; the site adds no `TooltipProvider` and no header CSS workaround.
 - Post pages (`components/blog/PostView.tsx`) add a right-hand table of contents (`components/blog/TocNav.tsx` using `fumadocs-core/toc`) and an in-content `<details>` table of contents.
 
 ## MDX pipeline and lazy components
