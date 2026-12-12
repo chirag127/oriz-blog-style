@@ -1,4 +1,6 @@
 ---
+import { badgeVariants } from '@chirag127/oriz-shell/ui/badge'
+import { buttonVariants } from '@chirag127/oriz-shell/ui/button'
 import PostCard from '~/components/PostCard.astro'
 import type { Post } from '~/lib/content/load'
 import { pageCount, paginate } from '~/lib/content/query'
@@ -20,7 +22,9 @@ const { title, description, crumbs, posts, page, base, chips = [], chipsLabel = 
 const pages = pageCount(posts.length, PAGE_SIZE)
 const shown = paginate(posts, page, PAGE_SIZE)
 const grid = 'grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))]'
-const pill = 'inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-md border px-3 text-sm font-medium hover:bg-muted'
+const pill = buttonVariants({ variant: 'outline' })
+const pillActive = buttonVariants({ variant: 'default' })
+const chipClass = badgeVariants({ variant: 'outline' }) + ' h-7 gap-2 px-3 text-sm hover:bg-muted'
 ---
 <nav aria-label="Breadcrumb" class="mb-3 text-sm text-muted-foreground" data-pagefind-ignore="all">
   {crumbs.map((c, i) => (<>{i > 0 && ' / '}{c.href ? <a href={c.href} class="hover:underline">{c.title}</a> : <span aria-current="page">{c.title}</span>}</>))}
@@ -32,7 +36,7 @@ const pill = 'inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-
 {chips.length > 0 && (
   <nav aria-label={chipsLabel} class="mt-5" data-pagefind-ignore="all">
     <ul class="flex flex-wrap gap-2">
-      {chips.map((chip) => (<li><a href={chip.href} class="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm hover:bg-muted">{chip.title}<span class="text-xs tabular-nums text-muted-foreground">{chip.count}</span></a></li>))}
+      {chips.map((chip) => (<li><a href={chip.href} class={chipClass}>{chip.title}<span class="text-xs tabular-nums text-muted-foreground">{chip.count}</span></a></li>))}
     </ul>
   </nav>
 )}
@@ -44,7 +48,7 @@ const pill = 'inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-
   <nav aria-label="Pages" class="mt-8 flex flex-wrap items-center gap-2" data-pagefind-ignore="all">
     {page > 1 && <a href={withBase(listingPath(base, page - 1))} rel="prev" class={pill}>Newer</a>}
     {Array.from({ length: pages }, (_, i) => i + 1).map((n) => n === page
-      ? <span aria-current="page" class:list={[pill, 'bg-primary text-primary-foreground']}>{n}</span>
+      ? <span aria-current="page" class={pillActive}>{n}</span>
       : <a href={withBase(listingPath(base, n))} class={pill} aria-label={`Page ${n}`}>{n}</a>)}
     {page < pages && <a href={withBase(listingPath(base, page + 1))} rel="next" class={pill}>Older</a>}
   </nav>

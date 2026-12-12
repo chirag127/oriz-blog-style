@@ -1,3 +1,4 @@
+import { Button } from '@chirag127/oriz-shell/ui/button';
 import type { ReactNode } from 'react';
 import { getGlossaryEntry, glossaryAnchor } from '~/lib/glossary';
 import { withBase } from '~/lib/site';
@@ -18,14 +19,15 @@ export function Term({ id, children }: TermProps) {
   const popoverId = `glossary-${id}`;
   return (
     <>
-      <button
+      <Button
         type="button"
+        variant="link"
         popoverTarget={popoverId}
-        className="oz-term cursor-help rounded-sm underline decoration-dotted decoration-from-font underline-offset-4 hover:decoration-solid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="oz-term inline h-auto cursor-help rounded-sm p-0 align-baseline text-[inherit] font-[inherit] whitespace-normal underline decoration-dotted decoration-from-font underline-offset-4 hover:decoration-solid"
         aria-label={`${typeof children === 'string' ? children : entry.term}: show definition`}
       >
         {children}
-      </button>
+      </Button>
       <span id={popoverId} popover="auto" className="oz-term-pop" data-pagefind-ignore="all">
         <strong className="block">{entry.term}</strong>
         <span className="mt-1 block">{entry.definition}</span>

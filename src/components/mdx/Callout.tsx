@@ -1,3 +1,4 @@
+import { Alert, AlertDescription, AlertTitle } from '@chirag127/oriz-shell/ui/alert';
 import { Info, Lightbulb, TriangleAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
 
@@ -25,17 +26,16 @@ interface CalloutProps {
 export function Callout({ type = 'info', title, children }: CalloutProps) {
   const kind: CalloutType = type in STYLES ? type : 'info';
   return (
-    <aside
+    <Alert
+      role="note"
       aria-label={title ?? 'Note'}
-      className={`my-6 rounded-lg border-l-4 px-4 py-3 text-foreground ${STYLES[kind]} [&>div>:first-child]:mt-0 [&>div>:last-child]:mb-0`}
+      className={`my-6 rounded-lg border-l-4 px-4 py-3 text-foreground ${STYLES[kind]}`}
     >
-      {title && (
-        <p className="m-0 flex items-center gap-2 font-semibold">
-          {ICONS[kind]}
-          {title}
-        </p>
-      )}
-      <div className="mt-2">{children}</div>
-    </aside>
+      {title && ICONS[kind]}
+      {title && <AlertTitle className="m-0 font-semibold">{title}</AlertTitle>}
+      <AlertDescription className="text-foreground [&>:first-child]:mt-0 [&>:last-child]:mb-0">
+        {children}
+      </AlertDescription>
+    </Alert>
   );
 }
