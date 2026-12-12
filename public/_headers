@@ -1,4 +1,4 @@
-/blog/style/_next/static/*
+/blog/style/_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
 /blog/style/*

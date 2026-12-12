@@ -1,15 +1,15 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { mdxComponents } from '@/components/mdx/components';
-import { checkChartSpec } from '@/lib/chart';
-import { getPost, getPosts } from '@/lib/content/load';
-import { inCategory, inSubcategory, pageCount, paginate, relatedPosts } from '@/lib/content/query';
-import { extractFaq } from '@/lib/faq';
-import { resolveContentHref } from '@/lib/links';
-import { compilePost } from '@/lib/mdx/render';
-import { listingPath, resolveRoute, routePaths } from '@/lib/routes';
-import { PAGE_SIZE } from '@/lib/site';
-import { CATEGORIES } from '@/lib/taxonomy';
+import { mdxComponents } from '~/components/mdx/components';
+import { checkChartSpec } from '~/lib/chart';
+import { getPost, getPosts } from '~/lib/content/load';
+import { inCategory, inSubcategory, pageCount, paginate, relatedPosts } from '~/lib/content/query';
+import { extractFaq } from '~/lib/faq';
+import { resolveContentHref } from '~/lib/links';
+import { compilePost } from '~/lib/mdx/render';
+import { listingPath, resolveRoute, routePaths } from '~/lib/routes';
+import { PAGE_SIZE } from '~/lib/site';
+import { CATEGORIES } from '~/lib/taxonomy';
 
 const posts = getPosts();
 const postSlugs = new Set(posts.map((post) => post.slug));

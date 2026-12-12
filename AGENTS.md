@@ -14,8 +14,8 @@ Read `okf/index.md` first. It links the architecture, commands and editorial dec
 
 ## Stack
 
-- Next.js 16.5.1 App Router with `output: 'export'`, `trailingSlash: true` and `basePath: '/blog/style'`.
-- Build runs through webpack (`next build --webpack`), followed by `scripts/postbuild.ts` (flattens RSC segment files and builds the Pagefind search index into `out/pagefind/`).
+- Astro 7 static output with `trailingSlash: "always"` and `base: "/blog/style"`.
+- Build runs `astro build`, followed by `scripts/postbuild.ts` (checks asset URLs and builds the Pagefind search index into `out/pagefind/`).
 - Shell, SEO, consent and ads come from vendored `oriz-kit` tarballs in `vendor/`: `@chirag127/layout`, `@chirag127/seo`, `@chirag127/consent`, `@chirag127/ads`.
 - MDX compiles at build time with `@mdx-js/mdx` and `fumadocs-core` plugins (`remark-heading`, `remark-mdx-mermaid`) plus `lib/mdx/remark-glossary.ts`. Right-sidebar TOC uses `fumadocs-core/toc`.
 - Heavy visualizers (`recharts` for `<Chart>`, `mermaid` for diagrams) load lazily only when they scroll near the viewport.
@@ -25,15 +25,15 @@ Read `okf/index.md` first. It links the architecture, commands and editorial dec
 
 | Job | Command | Healthy output (tail) |
 | --- | --- | --- |
-| Type-check | `pnpm typecheck` | no output, exit 0 |
-| Lint and format | `pnpm lint` | `Checked N files in ...ms. No fixes applied.` |
-| Unit tests | `pnpm test` | `Test Files  1 passed (1)` |
-| Build | `pnpm build` | `postbuild: N HTML pages, no unprefixed /_next/ URLs; Pagefind indexed M posts.` |
-| JS budget | `pnpm check:budget` | `Budget OK (limit 300 KB gzip per page, ...)` |
-| File limit | `pnpm check:files` | `File count OK: N files in out/ (limit 19000).` |
-| Local preview | `pnpm preview` | `Serving .../out at http://127.0.0.1:4323/blog/style/` |
+| Type-check | `npm run typecheck` | no output, exit 0 |
+| Lint and format | `npm run lint` | `Checked N files in ...ms. No fixes applied.` |
+| Unit tests | `npm run test` | `Test Files  1 passed (1)` |
+| Build | `npm run build` | `postbuild: N HTML pages, no unprefixed /_astro/ URLs; Pagefind indexed M posts.` |
+| JS budget | `npm run check:budget` | `Budget OK (limit 300 KB gzip per page, ...)` |
+| File limit | `npm run check:files` | `File count OK: N files in out/ (limit 19000).` |
+| Local preview | `npm run preview` | `Serving .../out at http://127.0.0.1:4323/blog/style/` |
 
-Run `pnpm build` before `pnpm check:budget`, `pnpm check:files` and `pnpm preview`.
+Run `npm run build` before `npm run check:budget`, `npm run check:files` and `npm run preview`.
 
 ## Rules
 
@@ -41,6 +41,6 @@ Run `pnpm build` before `pnpm check:budget`, `pnpm check:files` and `pnpm previe
 - Output file count must stay under 19,000 (`scripts/check-files.ts`, headroom under the 20,000 Workers Free cap).
 - Posts with `sensitive: true` must never load AdSense (`components/ads/PageAds.tsx`).
 - No runtime AI calls on blog pages; TL;DR, related posts and glossary popovers are computed at build time.
-- Keep `basePath` in `next.config.mjs` equal to `assets.base_path` in `wrangler.jsonc`.
+- Keep `base` in `astro.config.mjs` equal to `assets.base_path` in `wrangler.jsonc`.
 - Never add `oriz.in` routes in `wrangler.jsonc` until the Finalize stage attaches them.
 - Knowledge lives in `okf/` (OKF v0.3). Update notes in place; never create `log.md` or mark notes deprecated.

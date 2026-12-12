@@ -2,7 +2,7 @@
 // (docs and blog budget, grill round 19 f2). Same method as oriz-documents/scripts/check-budget.ts:
 // - First-load JS = every <script src="*.js"> plus every <link rel="preload|modulepreload" href="*.js">,
 //   plus the static ES imports they pull in, followed recursively and deduplicated per page.
-// - URLs under /blog/style/_next/ map to files under out/_next/.
+// - URLs under /blog/style/_astro/ map to files under out/_astro/.
 // - Inline <script> bodies count too, except JSON and the Next.js RSC payload (printed, not counted).
 // - Dynamic import() chunks (recharts, mermaid, the Pagefind bundle) load later, so they are not counted.
 // Usage: node scripts/check-budget.ts [outDir]
@@ -38,7 +38,7 @@ function attr(tag: string, name: string): string | null {
 function toOutPath(url: string): string | null {
   // Chunk URLs are percent-encoded (app/%5B...path%5D/page.js is app/[...path]/page.js on disk).
   const path = decodeURIComponent(url.split(/[?#]/)[0] ?? '');
-  if (!path.endsWith('.js') || !path.startsWith(`${PREFIX}_next/`)) return null;
+  if (!path.endsWith('.js') || !path.startsWith(`${PREFIX}_astro/`)) return null;
   return join(out, path.slice(PREFIX.length));
 }
 
@@ -62,7 +62,7 @@ function fileGzip(file: string): number {
   return size;
 }
 
-const RSC_PAYLOAD = /^\s*\(?\s*self\.__next_f\s*=|^\s*self\.__next_f\.push\(/;
+const RSC_PAYLOAD = /^\s*\(?\s*self\.__astro_f\s*=|^\s*self\.__astro_f\.push\(/;
 let failed = false;
 let worst = 0;
 const rows: string[] = [];

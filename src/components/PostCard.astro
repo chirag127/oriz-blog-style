@@ -1,0 +1,24 @@
+---
+import type { Post } from '~/lib/content/load'
+import { formatDate, withBase } from '~/lib/site'
+import { categoryHref, getCategory } from '~/lib/taxonomy'
+
+interface Props {
+  post: Post
+  showCategory?: boolean
+}
+const { post, showCategory = true } = Astro.props
+const category = getCategory(post.category)
+---
+<article class="group relative h-full rounded-lg border bg-card p-4 text-card-foreground transition-colors hover:bg-muted">
+  <div class="mb-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+    {post.type === 'pillar' && (<span class="rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">Pillar guide</span>)}
+    {showCategory && category && (<a href={withBase(categoryHref(category.id))} class="relative z-10 hover:text-foreground hover:underline">{category.short}</a>)}
+    <span>{post.readingMinutes} min read</span>
+    <span>Updated {formatDate(post.updated)}</span>
+  </div>
+  <h2 class="text-lg font-semibold leading-snug">
+    <a href={withBase(`/${post.slug}/`)} class="after:absolute after:inset-0 after:content-[''] group-hover:underline">{post.title}</a>
+  </h2>
+  <p class="mt-2 text-sm text-muted-foreground">{post.description}</p>
+</article>

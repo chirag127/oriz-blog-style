@@ -16,7 +16,7 @@ generated:
   - Fashion and shopping: `clothing-and-fit`, `accessories`, `jewellery-and-gold`, `smart-shopping`.
   - Beauty and grooming: `skincare`, `hair-and-makeup`, `grooming-and-fragrance`, `beauty-labels-and-safety`.
 - Content files live at `content/<category>/<subcategory>/<slug>.mdx`.
-- The Next.js site shell is added in the next workflow stage on this same repo; this stage owns `content/`, `migration.json` and `okf/` only.
+- The Astro site shell was added in the next workflow stage on this same repo; this stage owns `content/`, `migration.json` and `okf/` only.
 
 ## Boundaries with sibling hubs (2026-12-11)
 

@@ -5,7 +5,7 @@
   // Assets only: no main script, so no request ever runs Worker code or counts toward the daily limit.
   "assets": {
     "directory": "./out",
-    // Must equal basePath in next.config.mjs. out/ is flat (out/index.html is /blog/style/).
+    // Must equal base in astro.config.mjs. out/ is flat (out/index.html is /blog/style/).
     "base_path": "/blog/style",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
